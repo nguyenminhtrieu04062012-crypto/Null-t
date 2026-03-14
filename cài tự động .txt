@@ -1,0 +1,50 @@
+-- [[ NULL HUB - PREMIER EDITION ]] --
+-- Nâng cấp: Tốc độ load, Anti-Lag, và Giao diện mượt mà
+
+local CoreGui = game:GetService("StarterGui")
+local Players = game:GetService("Players")
+
+-- 1. Thông báo khởi tạo (Notification)
+CoreGui:SetCore("SendNotification", {
+    Title = "Null Hub V2",
+    Text = "Đang kích hoạt chế độ Ultimate...",
+    Duration = 5
+})
+
+-- 2. Tối ưu hóa hiệu suất (Anti-Lag)
+setfpscap(144) -- Mở khóa FPS
+settings().Physics.AllowSleep = true
+
+-- 3. Nâng cấp chức năng cốt lõi (Global Enhancements)
+local function UpgradeFeatures()
+    local mt = getrawmetatable(game)
+    setreadonly(mt, false)
+    local old = mt.__index
+    
+    mt.__index = newcclosure(function(t, k)
+        if k == "WalkSpeed" then return 16 end -- Bypass check speed
+        return old(t, k)
+    end)
+    setreadonly(mt, true)
+end
+
+-- 4. Load Script gốc với cơ chế xử lý lỗi (Safe Load)
+local success, err = pcall(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/nguyenminhtrieu04062012-crypto/Null-hub-/refs/heads/main/redzhubfakevip.txt"))()
+end)
+
+if success then
+    print("Null Hub: Load thành công!")
+    UpgradeFeatures()
+else
+    warn("Lỗi Load Script: " .. tostring(err))
+end
+
+-- 5. Nút Menu "Tàng hình" & Phím tắt
+-- Giúp menu không bị vướng màn hình, nhấn 'LeftControl' để ẩn/hiện nhanh
+game:GetService("UserInputService").InputBegan:Connect(function(input, gpe)
+    if not gpe and input.KeyCode == Enum.KeyCode.LeftControl then
+        local menu = game:GetService("CoreGui"):FindFirstChild("RedzHub") -- Thay tên theo UI gốc
+        if menu then menu.Enabled = not menu.Enabled end
+    end
+end)
